@@ -1,5 +1,6 @@
 package com.svreg.resvrg;
 
+import com.mojang.blaze3d.opengl.GlStateManager;
 import com.mojang.blaze3d.opengl.GlTexture;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
@@ -87,17 +88,18 @@ public final class RenderScaler {
 		int srcTex = ((GlTexture) src.getColorTexture()).glId();
 		int dstTex = ((GlTexture) dst.getColorTexture()).glId();
 
+		// bind lewat GlStateManager biar catatan state Minecraft tetap cocok sama keadaan GL yang asli
 		int prevRead = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
 		int prevDraw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
 		boolean scissor = GL11.glIsEnabled(GL11.GL_SCISSOR_TEST);
 
 		if (readFbo < 0) {
-			readFbo = GL30.glGenFramebuffers();
-			drawFbo = GL30.glGenFramebuffers();
+			readFbo = GlStateManager.glGenFramebuffers();
+			drawFbo = GlStateManager.glGenFramebuffers();
 		}
-		GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, readFbo);
+		GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, readFbo);
 		GL30.glFramebufferTexture2D(GL30.GL_READ_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, srcTex, 0);
-		GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, drawFbo);
+		GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, drawFbo);
 		GL30.glFramebufferTexture2D(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, dstTex, 0);
 		if (scissor) {
 			GL11.glDisable(GL11.GL_SCISSOR_TEST);
@@ -107,8 +109,8 @@ public final class RenderScaler {
 		if (scissor) {
 			GL11.glEnable(GL11.GL_SCISSOR_TEST);
 		}
-		GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, prevRead);
-		GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, prevDraw);
+		GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, prevRead);
+		GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, prevDraw);
 	}
 
 	private static void fail(String what, Throwable t) {
