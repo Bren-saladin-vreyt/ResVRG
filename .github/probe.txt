@@ -1,0 +1,8 @@
+com.mojang.blaze3d.pipeline.RenderTarget|.
+com.mojang.blaze3d.pipeline.TextureTarget|.
+com.mojang.blaze3d.opengl.GlTexture|.
+net.minecraft.client.renderer.GameRenderer|render|Level
+net.minecraft.client.Minecraft|RenderTarget|getWindow|getFps
+com.mojang.blaze3d.opengl.GlStateManager|Framebuffer|FrameBuffer|Blit|Viewport
+com.mojang.blaze3d.systems.CommandEncoder|.
+com.mojang.blaze3d.platform.Window|Width|Height

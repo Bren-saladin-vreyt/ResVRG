@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "resvrg",
+	"version": "${version}",
+	"name": "ResVRG",
+	"description": "Mod optimasi buat HP: dunia 3D digambar di resolusi lebih kecil lalu diperbesar ke layar, HUD & menu tetap tajam. Jalan bareng Sodium + Iris (SvregSky Shader Remade).",
+	"authors": [
+		"Bren"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.svreg.resvrg.ResVRG"
+		]
+	},
+	"mixins": [
+		"resvrg.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
