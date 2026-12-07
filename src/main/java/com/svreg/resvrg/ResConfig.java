@@ -55,7 +55,7 @@ public final class ResConfig {
 		try {
 			Files.createDirectories(f.getParent());
 			try (BufferedWriter w = Files.newBufferedWriter(f, StandardCharsets.UTF_8)) {
-				w.write("# ResVRG - setelan (bisa juga diubah lewat menu: ketik /resvrg di chat, atau tombol J)\n");
+				w.write("# ResVRG - setelan (bisa juga diubah lewat menu: Options -> tombol ResVRG di pojok kiri atas)\n");
 				w.write("\n# true = fitur resolusi nyala, false = mati (game normal)\n");
 				w.write("aktif=" + enabled + "\n");
 				w.write("\n# resolusi dunia 3D dalam persen dari layar (25 - 100). Makin kecil makin ringan tapi makin burem.\n");

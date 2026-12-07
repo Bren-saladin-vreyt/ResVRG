@@ -2,6 +2,8 @@ package com.svreg.resvrg;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -9,10 +11,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
-/** menu ResVRG: tombol J (bisa diganti di Controls) atau ketik /resvrg di chat. Setelan langsung disimpan. */
+/** menu ResVRG: Options -> tombol ResVRG (pojok kiri atas), tombol J, atau /resvrg di chat. Setelan langsung disimpan. */
 public class ResScreen extends Screen {
 	private static KeyMapping key;
 	private static boolean openNextTick = false;
@@ -25,6 +28,15 @@ public class ResScreen extends Screen {
 	}
 
 	public static void register() {
+		// tombol "ResVRG" di pojok kiri atas menu Options (Esc -> Options..., atau dari layar judul)
+		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+			if (screen instanceof OptionsScreen) {
+				Screens.getButtons(screen).add(Button.builder(Component.literal("ResVRG"), b -> client.setScreen(new ResScreen(screen)))
+						.pos(6, 6).size(64, 20)
+						.tooltip(Tooltip.create(Component.literal("Setelan resolusi dunia (mod ResVRG)")))
+						.build());
+			}
+		});
 		key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.resvrg.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, KeyMapping.Category.MISC));
 	}
 

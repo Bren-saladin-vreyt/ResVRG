@@ -5,7 +5,7 @@ Mod optimasi Fabric buat Minecraft 1.21.11, fokus ke HP (Zalith + MobileGlues + 
 **Tahap 1 – Resolusi dunia:** dunia 3D digambar lebih kecil (misal 75%) lalu diperbesar ke layar. HUD, chat dan menu tetap tajam.
 Jalan bareng shader Iris (SvregSky Shader Remade).
 
-- Menu: ketik `/resvrg` di chat (atau tombol **J**)
+- Menu: **Options → tombol ResVRG** (pojok kiri atas). Bisa juga `/resvrg` di chat atau tombol **J**
 - `/resvrg 70` langsung set resolusi 70%
 - `/resvrg on` / `/resvrg off`, `/resvrg info`
 - Setelan: `.minecraft/config/resvrg.properties`
