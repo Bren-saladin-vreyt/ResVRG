@@ -59,6 +59,7 @@ public final class RenderScaler {
 			} else if (small.width != w || small.height != h) {
 				small.resize(w, h);
 			}
+			IrisCompat.separate(small);
 			RenderSystem.getDevice().createCommandEncoder()
 					.clearColorAndDepthTextures(small.getColorTexture(), 0, small.getDepthTexture(), 1.0);
 		} catch (Throwable t) {
